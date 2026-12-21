@@ -12,12 +12,9 @@ import 'board_view.dart';
 import 'theme.dart';
 
 class PlayPage extends StatefulWidget {
-  const PlayPage({super.key, required this.level, this.startCleared = false});
+  const PlayPage({super.key, required this.level});
 
   final Level level;
-
-  /// Store-screenshot hook. Production always leaves this false.
-  final bool startCleared;
 
   @override
   State<PlayPage> createState() => _PlayPageState();
@@ -40,12 +37,6 @@ class _PlayPageState extends State<PlayPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.startCleared) {
-      for (final id in widget.level.solution) {
-        _session.commitRemove(id);
-      }
-      _recorded = true;
-    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeHowTo());
   }
 

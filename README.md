@@ -10,7 +10,7 @@ One hundred and sixty levels. The first four are laid out by hand. The rest are 
 
 Stars, undo, and hints. A few hints are free, one more arrives at the end of each chapter, and a rewarded ad can earn another. **Arrolo Pro** (`arrolo_remove_ads_pro`) removes ads and includes unlimited hints.
 
-Banners only on the home screen, the level map, and settings. An interstitial, when pacing allows, runs after a level is finished (every third clear, and not twice in twenty seconds). Never mid-level.
+Banners only on the home screen, the level map, and settings. An interstitial, when pacing allows, runs after a level is finished (after each clear, and not twice in twenty seconds). Never mid-level.
 
 ## Build
 

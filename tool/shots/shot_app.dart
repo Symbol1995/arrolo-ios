@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:arrolo/core/levels.dart';
 import 'package:arrolo/l10n/strings.dart';
-import 'package:arrolo/services/ads_service.dart';
 import 'package:arrolo/services/feedback.dart';
 import 'package:arrolo/state/app_state.dart';
 import 'package:arrolo/state/progress.dart';
@@ -23,7 +22,6 @@ Future<void> main() async {
   Motion.ambient = false;
   AudioService.instance.platformEnabled = false;
   Haptics.platformEnabled = false;
-  AdsService.instance.forceHidden = true;
   runApp(const ShotApp());
 }
 
@@ -90,7 +88,7 @@ class _ShotAppState extends State<ShotApp> {
           height: height,
           name: '03_map',
           dark: false,
-          page: const MapPage(jumpToFrontier: false),
+          page: const MapPage(),
         ),
       );
       scenes.add(
@@ -100,7 +98,7 @@ class _ShotAppState extends State<ShotApp> {
           height: height,
           name: '04_cleared',
           dark: false,
-          page: PlayPage(key: const ValueKey('cleared'), level: LevelCatalog.byId(4), startCleared: true),
+          page: PlayPage(key: const ValueKey('cleared'), level: LevelCatalog.byId(4)),
         ),
       );
       scenes.add(

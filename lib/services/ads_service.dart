@@ -15,8 +15,8 @@ void _log(String msg) {
 
 /// Consent (UMP) → App Tracking Transparency → Mobile Ads init → ad loading.
 ///
-/// Banners only on menus. Interstitials only after a finished level (every 3rd,
-/// at least 20 seconds apart). Rewarded ads only when the player asks for a hint.
+/// Banners only on menus. Interstitials only after a finished level (after each
+/// clear, at least 20 seconds apart). Rewarded ads only when the player asks for a hint.
 class AdsService extends ChangeNotifier {
   AdsService._();
   static final AdsService instance = AdsService._();
@@ -31,12 +31,8 @@ class AdsService extends ChangeNotifier {
   /// Arrolo Pro. Removes ads and unlocks unlimited hints.
   bool isPro = false;
 
-  /// Debug / screenshot switch.
-  bool forceHidden = false;
-
   bool get showAds => AdGate.showAds(
     isPro: isPro,
-    forceHidden: forceHidden,
     mayRequestAds: mayRequestAds,
     sdkReady: sdkReady,
   );
