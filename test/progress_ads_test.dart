@@ -42,27 +42,39 @@ void main() {
     expect(restored.howToSeen, isTrue);
   });
 
-  test('interstitials wait for every third finished level', () {
+  test('interstitials can show after the first finished level', () {
     var pacing = const AdPacing();
     final now = DateTime.now().millisecondsSinceEpoch;
-    pacing = pacing.onLevelFinished();
-    expect(pacing.shouldShow(now), isFalse);
-    pacing = pacing.onLevelFinished();
+    expect(pacing.everyNth, 1);
     expect(pacing.shouldShow(now), isFalse);
     pacing = pacing.onLevelFinished();
     expect(pacing.shouldShow(now), isTrue);
     pacing = pacing.onShown(now);
     expect(pacing.shouldShow(now), isFalse);
-    pacing = pacing.onLevelFinished().onLevelFinished().onLevelFinished();
+    pacing = pacing.onLevelFinished();
     expect(pacing.shouldShow(now), isFalse, reason: 'the minimum gap still applies');
+    expect(pacing.shouldShow(now + 20000), isTrue);
   });
 
   test('ads stay hidden for pro and before the sdk is ready', () {
-    expect(AdGate.showAds(isPro: true, forceHidden: false, mayRequestAds: true, sdkReady: true), isFalse);
-    expect(AdGate.showAds(isPro: false, forceHidden: false, mayRequestAds: true, sdkReady: false), isFalse);
-    expect(AdGate.showAds(isPro: false, forceHidden: false, mayRequestAds: true, sdkReady: true), isTrue);
+    expect(AdGate.showAds(isPro: true, mayRequestAds: true, sdkReady: true), isFalse);
+    expect(AdGate.showAds(isPro: false, mayRequestAds: true, sdkReady: false), isFalse);
+    expect(AdGate.showAds(isPro: false, mayRequestAds: true, sdkReady: true), isTrue);
     expect(AdGate.shouldInitSdk(canRequestAds: false, consentError: true), isTrue);
     expect(AdGate.shouldInitSdk(canRequestAds: false, consentError: false), isFalse);
+  });
+
+  test('the ads layer has no hide or screenshot switches', () {
+    final sources = [
+      File('lib/core/ad_logic.dart').readAsStringSync(),
+      File('lib/services/ads_service.dart').readAsStringSync(),
+      File('lib/ui/play_page.dart').readAsStringSync(),
+      File('lib/ui/map_page.dart').readAsStringSync(),
+      File('tool/shots/shot_app.dart').readAsStringSync(),
+    ].join('\n');
+    expect(sources.contains('forceHidden'), isFalse);
+    expect(sources.contains('startCleared'), isFalse);
+    expect(sources.contains('jumpToFrontier'), isFalse);
   });
 
   test('release ids are Google test ids until secrets replace them', () {

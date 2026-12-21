@@ -1,11 +1,11 @@
 /// Interstitial frequency cap. Interstitials are only considered after a level
-/// is finished (never during one). Shown at most every [everyNth] cleared
-/// levels and at least [minIntervalMs] apart.
+/// is finished (never during one). Shown after [everyNth] cleared levels and
+/// at least [minIntervalMs] apart.
 class AdPacing {
   const AdPacing({
     this.completedSinceLastAd = 0,
     this.lastShownAtMs = -4611686018427387904,
-    this.everyNth = 3,
+    this.everyNth = 1,
     this.minIntervalMs = 20000,
   });
 
@@ -45,8 +45,7 @@ class AdGate {
   /// Banner and interstitial visibility. Never for Pro, and only after the SDK is ready.
   static bool showAds({
     required bool isPro,
-    required bool forceHidden,
     required bool mayRequestAds,
     required bool sdkReady,
-  }) => !isPro && !forceHidden && mayRequestAds && sdkReady;
+  }) => !isPro && mayRequestAds && sdkReady;
 }

@@ -31,12 +31,14 @@ void main() {
 
     expect(state.progress.languageChosen, isTrue);
     expect(find.byKey(const Key('continue-play')), findsOneWidget);
+    expect(find.text('Remove ads'), findsOneWidget);
     await tester.tap(find.byKey(const Key('continue-play')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('howto-got-it')), findsOneWidget);
     await tester.tap(find.byKey(const Key('howto-got-it')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('hint')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('arrow-0')));
     await tester.pump();
@@ -50,6 +52,37 @@ void main() {
     await tester.tap(find.byKey(const Key('win-next')));
     await tester.pumpAndSettle();
     expect(find.text('Level 2'), findsWidgets);
+  });
+
+  testWidgets('remove ads and rewarded hints are available on a fresh install', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final state = AppState(
+      store: MemoryProgressStore(),
+      initial: const Progress(languageChosen: true, language: 'en', howToSeen: true, freeHints: 0),
+    );
+    await tester.pumpWidget(ArroloApp(state: state));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Remove ads'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('open-settings')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('buy-pro')), findsOneWidget);
+    expect(find.text('Remove ads'), findsWidgets);
+
+    await tester.tap(find.byKey(const Key('settings-back')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('continue-play')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('hint')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('hint')));
+    await tester.pumpAndSettle();
+    expect(find.text('Unlock a hint'), findsOneWidget);
+    expect(find.byKey(const Key('hint-watch')), findsOneWidget);
   });
 
   testWidgets('blocked tap shakes and undo restores the life', (tester) async {

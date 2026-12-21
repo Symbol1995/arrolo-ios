@@ -9,10 +9,7 @@ import 'play_page.dart';
 import 'theme.dart';
 
 class MapPage extends StatefulWidget {
-  const MapPage({super.key, this.jumpToFrontier = true});
-
-  /// Store screenshots leave this false so the first chapter stays in frame.
-  final bool jumpToFrontier;
+  const MapPage({super.key});
 
   @override
   State<MapPage> createState() => _MapPageState();
@@ -25,7 +22,7 @@ class _MapPageState extends State<MapPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!widget.jumpToFrontier || !mounted || !_scroll.hasClients) return;
+      if (!mounted || !_scroll.hasClients) return;
       final id = AppScope.of(context).continueLevel;
       final chapterIndex = chapterFor(id) - 1;
       final indexInChapter = (id - 1) % 16;
